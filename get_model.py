@@ -1,9 +1,6 @@
 # setting up path to spark
 from pathlib import Path
-
 import findspark
-
-# Let findspark discover Spark from SPARK_HOME or the local installation.
 findspark.init()
 
 # __pycache__ may cause reloading to the flask server so disabling the cache file
