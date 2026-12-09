@@ -8,6 +8,12 @@
 True
 >>> get_movie_id("", {1: "Toy Story (1995)"}) is None
 True
+>>> import tempfile
+>>> with tempfile.TemporaryDirectory() as directory:
+...     path = Path(directory) / "u.item"
+...     _ = path.write_bytes("1|Amélie (2001)|x\\n".encode("ISO-8859-1"))
+...     load_movie_names(path)[1]
+'Amélie (2001)'
 """
 
 from pathlib import Path
@@ -18,7 +24,7 @@ def load_movie_names(path: str | Path) -> dict[int, str]:
     """Load MovieLens u.item records, preserving titles and their encoding."""
     movie_names: dict[int, str] = {}
     with Path(path).open("r", encoding="ISO-8859-1", errors="replace") as movie_file:
-        for line_number, line in enumerate(movie_file, start=1):
+        for line in movie_file:
             fields = line.rstrip("\r\n").split("|")
             if len(fields) < 2:
                 continue
