@@ -1,7 +1,5 @@
 [project]
 name = "pyspark-recommendation-system"
 version = "0.1.0"
-description = "Movie recommendations using Apache Spark ALS and Flask"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 dependencies = ["Flask>=3.0,<4", "findspark>=2.0,<3", "pyspark>=3.5,<5"]
-
